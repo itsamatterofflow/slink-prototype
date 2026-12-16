@@ -1,0 +1,7 @@
+.slantbox {
+  padding: 24px 28px;
+  background: url('../assets/shapes/slant-box.svg') center / 100% 100% no-repeat;
+  color: var(--color-navy);
+  font-size: 20px;
+  line-height: 1.3;
+}

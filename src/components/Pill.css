@@ -1,0 +1,37 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid var(--color-purple-deep);
+  border-radius: var(--radius-pill);
+  color: var(--color-purple-deep);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill--lg {
+  min-height: 73px;
+  padding: 0 16px;
+  font-size: 24px;
+}
+.pill--sm {
+  min-height: 43px;
+  padding: 0 12px;
+  font-size: 16px;
+  gap: 10px;
+}
+.pill--yellow {
+  background: var(--color-yellow);
+}
+.pill--sky {
+  background: var(--color-sky);
+}
+.pill--white {
+  background: var(--color-white);
+}
+.pill__sparkle {
+  flex: none;
+  width: 0.95em;
+  aspect-ratio: 25.59 / 29;
+  background: currentColor;
+  mask: url('../assets/shapes/sparkle.svg') center / contain no-repeat;
+}

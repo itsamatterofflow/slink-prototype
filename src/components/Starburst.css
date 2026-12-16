@@ -1,0 +1,40 @@
+.goback {
+  display: grid;
+  place-items: center;
+  width: 146px;
+  height: 89px;
+  border: 0;
+  padding: 0;
+  background: url('../assets/shapes/starburst-goback.svg') center / contain no-repeat;
+  rotate: -10deg;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--text-label);
+  text-transform: uppercase;
+  color: var(--color-navy);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    rotate 0.2s var(--ease-out),
+    scale 0.2s var(--ease-out);
+}
+.goback:hover {
+  rotate: -4deg;
+  scale: 1.05;
+}
+.goback:focus-visible {
+  border-radius: 40%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .goback {
+    transition: none;
+  }
+}
+.numstar {
+  display: inline-grid;
+  place-items: center;
+  background: url('../assets/shapes/star-12.svg') center / contain no-repeat;
+  color: var(--color-purple);
+  font-weight: 800;
+  font-size: 20px;
+}

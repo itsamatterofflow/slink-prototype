@@ -3,8 +3,8 @@
 ## 0. Status
 
 - Design source: Figma link mode — (Figma file "Slink", link kept locally) (file key `(local)`). No .fig. Cached MCP output in `.figma-cache/`, reference PNGs in `design-reference/`.
-- Figma calls used: 11 (1 session, 3 metadata, 4 screenshots, 1 variables, 1 design context). No rate limit hit.
-- Last updated: 2026-12-16. Current step: **2 done (scaffold)** → next: **3 core components + assets**.
+- Figma calls used: 23 (1 session, 3 metadata, 4 screenshots, 1 variables, 7 design context (1 failed: page node needs a selection), 5 download_assets, +2 font/type). No rate limit hit.
+- Last updated: 2026-12-16. Current step: plan §2 steps 1–2 done (scaffold, core components) → next: **3 landing page**.
 
 **Brief (from the user, 2026-12-16):** the site lives on GitHub (Pages). It opens on the landing page; the hero URL input + CLAIM YOUR SLINK button opens the link-creation app, which should feel like a working link shortener. No dashboard design yet — build it later; until then OPEN DASHBOARD goes to a labelled placeholder.
 
@@ -87,7 +87,10 @@ Answers (2026-12-16):
 6. (No answer → default) Video tile, Contact/Terms/Privacy: simple labelled placeholders.
 
 Deviations:
+- Components: pills, accordion and boxes drawn in CSS (plain rounded rects + 2px border) so they stretch with text; sparkle, stars, starburst, slant box, wave and icons are the Figma SVGs. Wave = Figma "slinky" segment rotated to horizontal and tiled.
+- Field errors: bold deep purple + info icon (Figma has no red); no error color added.
+- Dev-only `/components` gallery (not in production build) + `scripts/qa/flow-components.mjs`.
 - Copy fix: "completley" (04a) → "completely" (04b already has it right).
 - Landing price card $19.99 → $99/year (answer 1).
 - Nav "Section" ×6 → named anchors (answer 4).
-- Font: Lota Grotesque (commercial) is first in the stack; Figtree (Google, free) is the web fallback until licensed webfont files are added. Poppins kept for button labels.
+- Font: Google Fonts only (user, 2026-12-16). Figma's Lota Grotesque → **Mulish** (user's pick). Poppins kept for button labels.

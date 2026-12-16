@@ -8,6 +8,9 @@ const Home = lazy(() => import('./pages/Home.jsx'));
 const CreateSlink = lazy(() => import('./pages/CreateSlink.jsx'));
 const Placeholder = lazy(() => import('./pages/Placeholder.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
+const ComponentGallery = import.meta.env.DEV
+  ? lazy(() => import('./pages/ComponentGallery.jsx'))
+  : null;
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -28,6 +31,7 @@ export default function App() {
               <Route path="/contact" element={<Placeholder title="Contact us" />} />
               <Route path="/terms" element={<Placeholder title="Terms and Conditions" />} />
               <Route path="/privacy" element={<Placeholder title="Privacy Policy" />} />
+              {ComponentGallery && <Route path="/components" element={<ComponentGallery />} />}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

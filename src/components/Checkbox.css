@@ -1,0 +1,18 @@
+.checkbox {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--color-purple-deep);
+  cursor: pointer;
+  text-align: left;
+}
+.checkbox__icon {
+  flex: none;
+  margin-top: 2px;
+  border-radius: 50%;
+}
+.checkbox input:focus-visible + .checkbox__icon {
+  box-shadow: var(--focus-ring);
+}

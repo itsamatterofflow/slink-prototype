@@ -1,0 +1,8 @@
+.squiggle {
+  display: block;
+  width: 100%;
+  height: 11px;
+  color: rgb(34 25 82 / 0.15);
+  background: currentColor;
+  mask: url('../assets/shapes/wave.svg') left center / 78px 11px repeat-x;
+}

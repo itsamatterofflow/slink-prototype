@@ -1,8 +1,8 @@
 /* Design tokens for Slink.
  * Colors: Figma variables (get_variable_defs on "home v2a" 13:215, cached in .figma-cache/).
- * Type: fonts frame 54:176. Figma uses Lota Grotesque (commercial, Los Andes); it is listed first
- * so it renders when installed/licensed, with Figtree (free, closest match) as the web fallback.
- * Button labels use Poppins (free). */
+ * Type: fonts frame 54:176. Figma uses Lota Grotesque (commercial); the site uses Google Fonts only.
+ * Chosen by the user: Mulish. To swap, change --font-sans here and the Google Fonts link in index.html.
+ * Button labels use Poppins, as in Figma. */
 :root {
   /* Figma variables (names in comments) */
   --color-navy: #221952; /* 01 — body text, dark sections */
@@ -19,10 +19,9 @@
   --color-disabled-fg: #ffffff;
   --color-muted: #7d7896; /* "YOUR URL" label */
   --color-border: #e3e1ea;
-  --color-error: #c4314b;
 
-  --font-sans: 'Lota Grotesque', 'Figtree', system-ui, sans-serif;
-  --font-label: 'Poppins', 'Figtree', system-ui, sans-serif;
+  --font-sans: 'Mulish', system-ui, sans-serif;
+  --font-label: 'Poppins', 'Mulish', system-ui, sans-serif;
 
   /* Type scale (Figma name → size / line-height) */
   --text-h1: clamp(2.5rem, 1.6rem + 3.2vw, 5.25rem); /* Header 1: 84 Bold */

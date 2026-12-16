@@ -1,0 +1,82 @@
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+.field__label {
+  font-weight: 600;
+  font-size: var(--text-md);
+  color: var(--color-navy);
+}
+.field__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.field__prefix {
+  flex: none;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+.field__control {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.field__input {
+  width: 100%;
+  height: 60px;
+  padding: 0 48px 0 16px;
+  border: 1px solid rgb(34 25 82 / 0.2);
+  border-radius: var(--radius-input);
+  background: var(--color-white);
+  font-size: 20px;
+  color: var(--color-purple-deep);
+  transition: border-color 0.15s;
+}
+.field--sm .field__input {
+  height: 44px;
+  font-size: 15px;
+}
+.field__input::placeholder {
+  color: rgb(34 25 82 / 0.4);
+}
+.field__input:hover {
+  border-color: rgb(34 25 82 / 0.4);
+}
+.field__input:focus,
+.field__input:not(:placeholder-shown) {
+  border-color: var(--color-purple-deep);
+}
+.field__input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(174 98 255 / 0.35);
+}
+.field--error .field__input {
+  border-color: var(--color-purple-deep);
+}
+.field__adornment {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+}
+.field__toggle {
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.field__error {
+  color: var(--color-purple-deep);
+  font-weight: 700;
+  font-size: 15px;
+}
+.field__hint {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-navy);
+}
