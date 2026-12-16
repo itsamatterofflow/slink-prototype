@@ -3,7 +3,7 @@
 ## 0. Status
 
 - Design source: Figma link mode — (Figma file "Slink", link kept locally) (file key `(local)`). No .fig. Cached MCP output in `.figma-cache/`, reference PNGs in `design-reference/`.
-- Figma calls used: 23 (1 session, 3 metadata, 4 screenshots, 1 variables, 7 design context (1 failed: page node needs a selection), 5 download_assets, +2 font/type). No rate limit hit.
+- Figma calls used: 22 (1 session, 3 metadata, 4 screenshots, 1 variables, 8 design context incl. 1 failed on a page node, 5 download_assets). No rate limit hit.
 - Last updated: 2026-12-16. Current step: plan §2 steps 1–2 done (scaffold, core components) → next: **3 landing page**.
 
 **Brief (from the user, 2026-12-16):** the site lives on GitHub (Pages). It opens on the landing page; the hero URL input + CLAIM YOUR SLINK button opens the link-creation app, which should feel like a working link shortener. No dashboard design yet — build it later; until then OPEN DASHBOARD goes to a labelled placeholder.
