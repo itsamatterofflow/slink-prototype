@@ -5,7 +5,7 @@
 - Design source: Figma link mode (file "Slink"; URL + file key kept locally in `.figma-cache/source.txt`, not committed). No .fig. Cached MCP output in `.figma-cache/`, reference PNGs in `design-reference/` (both local only).
 - Figma calls used: 28 (1 session, 3 metadata, 5 screenshots, 1 variables, 9 design context incl. 1 failed on a page node, 9 download_assets). No rate limit hit.
 - Last updated: 2026-12-16. Repo: https://github.com/itsamatterofflow/slink-prototype (public) · Site: https://itsamatterofflow.github.io/slink-prototype/
-- Current step: plan §2 steps 1–5 done (scaffold, components, landing, create-a-Slink flow, dashboard placeholder) → next: **6 QA pass**.
+- Current step: plan §2 steps 1–6 done (… QA pass) → next: **7 README + tests** (and the brand-contrast decision below).
 
 **Brief (from the user, 2026-12-16):** the site lives on GitHub (Pages). It opens on the landing page; the hero URL input + CLAIM YOUR SLINK button opens the link-creation app, which should feel like a working link shortener. No dashboard design yet — build it later; until then OPEN DASHBOARD goes to a labelled placeholder.
 
@@ -106,3 +106,25 @@ Deviations:
 - Landing price card $19.99 → $99/year (answer 1).
 - Nav "Section" ×6 → named anchors (answer 4).
 - Font: Google Fonts only (user, 2026-12-16). Figma's Lota Grotesque → **Mulish** (user's pick). Poppins kept for button labels.
+
+## 6. QA pass (2026-12-16)
+
+Scripts (run against `npm run dev`, or the live site for flow-create): `scripts/qa/a11y.mjs` (axe WCAG 2.1 AA on every route/step + overflow at 375/768/1280), `keyboard.mjs` (keyboard-only journey + reduced motion), `flow-components.mjs`, `flow-landing.mjs`, `flow-create.mjs`.
+
+Fixed in this pass:
+- Contrast: muted label colour #7d7896 → #6e6889 (local token, 4.9:1 on #F7F7F7).
+- Contrast: purple-section paragraph 22 → 24px so white on #AE62FF (3.5:1) counts as large text.
+- Focus: each create-flow step heading now focuses itself after the step transition (before, focus stayed on the old step).
+- Reduced motion: FAQ accordion no longer animates height (Motion's reducedMotion only covers transforms).
+- Tablet: first "Own your words" card no longer keeps a tall empty area.
+
+Open — Figma brand colours that fail WCAG AA contrast (decision needed):
+| Where | Colours | Ratio | Needs |
+| ----- | ------- | ----- | ----- |
+| "How to **Slink**" heading word | #AE62FF on #FFC900 | 2.27 | 3:1 (large) |
+| "Get the most out of your **Slink**" word | #FFC900 on #AE62FF | 2.27 | 3:1 (large) |
+| "https://slink.com/**your-slink**" example | #82D6FF on white | 1.61 | 4.5:1 |
+
+Not applicable: dark mode (Figma has one light mode only). Disabled buttons (white on grey) are exempt from contrast rules.
+
+Remaining mismatches vs Figma (deliberate, all listed above in §5): font (Mulish for Lota Grotesque), $99 price, named nav, written FAQ copy, premium trigger word, undesigned states (premium email copy, signed-in path, dashboard placeholder, mobile/tablet layouts).

@@ -1,12 +1,13 @@
 // Figma: 04a (empty, CONTINUE disabled) 0:387 · 04b (filled) 0:280.
-// Premium wording is not in Figma (written to match). Props: headingRef, plan, initial, onDone(email).
+// Premium wording is not in Figma (written to match). Props: plan, initial, onDone(email).
 import { useState } from 'react';
+import StepTitle from './StepTitle.jsx';
 import Button from '../../components/Button.jsx';
 import TextField from '../../components/TextField.jsx';
 import { validateEmail } from '../../utils/validation.js';
 import { FREE_DAYS, PRICES } from '../../utils/slinks.js';
 
-export default function EmailStep({ headingRef, plan, initial = '', onDone }) {
+export default function EmailStep({ plan, initial = '', onDone }) {
   const [email, setEmail] = useState(initial);
   const [error, setError] = useState('');
   const submit = (e) => {
@@ -17,7 +18,7 @@ export default function EmailStep({ headingRef, plan, initial = '', onDone }) {
   };
   return (
     <form onSubmit={submit} noValidate className="step">
-      <h1 ref={headingRef} tabIndex={-1} className="step__title">
+      <StepTitle>
         {plan === 'premium' ? (
           <>
             Your premium <span className="accent">Slink</span> is ${PRICES.premium}/year. Enter your
@@ -30,7 +31,7 @@ export default function EmailStep({ headingRef, plan, initial = '', onDone }) {
             it’s completely free.
           </>
         )}
-      </h1>
+      </StepTitle>
       <TextField
         id="email"
         label="Email address"

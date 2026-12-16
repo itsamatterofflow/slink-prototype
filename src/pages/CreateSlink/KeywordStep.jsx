@@ -1,13 +1,14 @@
 // Figma: 01a (empty, disabled) 0:691 · 01b (typed) 0:599 · 01c (CHECKING…) 0:507 ·
 // 02a (taken + info icon, TRY AGAIN) 5:766 · 02b (new keyword) 0:76 · 03 premium dialog 0:494.
-// Props: headingRef, initial, onDone(keyword, plan).
+// Props: initial, onDone(keyword, plan).
 import { useRef, useState } from 'react';
+import StepTitle from './StepTitle.jsx';
 import Button from '../../components/Button.jsx';
 import TextField from '../../components/TextField.jsx';
 import PremiumDialog from './PremiumDialog.jsx';
 import { checkKeyword, normalizeKeyword, validateKeyword } from '../../utils/slinks.js';
 
-export default function KeywordStep({ headingRef, initial = '', onDone }) {
+export default function KeywordStep({ initial = '', onDone }) {
   const [value, setValue] = useState(initial);
   const [error, setError] = useState('');
   const [checking, setChecking] = useState(false);
@@ -36,7 +37,7 @@ export default function KeywordStep({ headingRef, initial = '', onDone }) {
 
   return (
     <form onSubmit={submit} noValidate className="step">
-      <h1 ref={headingRef} tabIndex={-1} className="step__title" aria-live="polite">
+      <StepTitle aria-live="polite">
         {taken ? (
           <>
             slink.com/<span className="accent-deep">{taken}</span> is taken. Try another keyword.
@@ -46,7 +47,7 @@ export default function KeywordStep({ headingRef, initial = '', onDone }) {
             What word would you like to use for your <span className="accent">Slink</span>?
           </>
         )}
-      </h1>
+      </StepTitle>
       <TextField
         ref={inputRef}
         id="keyword"

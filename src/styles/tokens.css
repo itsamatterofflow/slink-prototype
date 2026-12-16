@@ -17,7 +17,7 @@
   /* Local additions (not Figma variables) — read from screenshots */
   --color-disabled-bg: #e6e5ea;
   --color-disabled-fg: #ffffff;
-  --color-muted: #7d7896; /* "YOUR URL" label */
+  --color-muted: #6e6889; /* "YOUR URL" label — darkened from screenshot #7d7896 to pass 4.5:1 */
   --color-border: #e3e1ea;
 
   --font-sans: 'Mulish', system-ui, sans-serif;

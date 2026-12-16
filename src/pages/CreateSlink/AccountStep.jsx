@@ -1,6 +1,7 @@
 // Figma: 05a (empty, FINISH SIGN UP disabled) 0:185 · 05b (filled) 6:887.
-// Props: headingRef, onDone({ firstName, lastName }) — async; button shows loading meanwhile.
+// Props: onDone({ firstName, lastName }) — async; button shows loading meanwhile.
 import { useState } from 'react';
+import StepTitle from './StepTitle.jsx';
 import Button from '../../components/Button.jsx';
 import TextField from '../../components/TextField.jsx';
 import { validateName, validatePassword } from '../../utils/validation.js';
@@ -8,7 +9,7 @@ import { validateName, validatePassword } from '../../utils/validation.js';
 const HINT =
   'Passwords must contain at least 8 characters, one capital, one lowercase, and a special character such as ? ! @ # $ % _ ( ) -';
 
-export default function AccountStep({ headingRef, onDone }) {
+export default function AccountStep({ onDone }) {
   const [form, setForm] = useState({ firstName: '', lastName: '', password: '' });
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
@@ -40,9 +41,7 @@ export default function AccountStep({ headingRef, onDone }) {
 
   return (
     <form onSubmit={submit} noValidate className="step">
-      <h1 ref={headingRef} tabIndex={-1} className="step__title">
-        Finish creating your free account.
-      </h1>
+      <StepTitle>Finish creating your free account.</StepTitle>
       <div className="step__row">
         <TextField
           id="firstName"

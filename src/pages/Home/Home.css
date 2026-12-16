@@ -301,9 +301,9 @@
   color: var(--color-yellow);
 }
 .subs__copy p {
-  max-width: 400px;
+  max-width: 440px;
   margin-top: 16px;
-  font-size: 22px;
+  font-size: 24px; /* ≥24px = large text, so white on purple (3.5:1) passes AA */
   line-height: 1.5;
 }
 .subs__pills {
@@ -626,6 +626,7 @@
     padding: 28px 24px;
   }
   .card--a {
+    min-height: 0;
     padding-right: 140px;
   }
   .card__art-a {
