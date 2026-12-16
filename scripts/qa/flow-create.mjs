@@ -15,7 +15,7 @@ const shot = async (name) => dir && (await p.screenshot({ path: `${dir}/create-$
 const btn = (name) => p.getByRole('button', { name, exact: true });
 
 await p.goto(base + '/');
-await p.evaluate(() => window.__app.reset());
+await p.evaluate(() => localStorage.removeItem('slink:v1')); // works on dev and production
 await p.goto(base + '/create');
 await p.waitForURL(/#claim$/);
 ok(true, 'no URL → back to the claim form');
@@ -94,7 +94,7 @@ await btn('Finish sign up').click();
 ok(await btn('Creating account…').isVisible(), 'saving state');
 await p.locator('h1', { hasText: 'Account created' }).waitFor();
 await shot('06');
-const saved = await p.evaluate(() => window.__app.load());
+const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('slink:v1')));
 ok(saved.account?.email === 'maya@cocoaroastery.com', 'account saved');
 ok(saved.slinks[0]?.keyword === 'chocolate-bar' && saved.slinks[0]?.plan === 'free', 'slink saved');
 await p.getByRole('link', { name: 'Open dashboard' }).click();
@@ -110,7 +110,10 @@ ok(true, 'already-owned keyword is taken');
 await p.fill('#keyword', 'hot-cocoa-menu');
 await btn('Try again').click();
 await p.locator('h1', { hasText: 'Slink added to your account' }).waitFor();
-ok((await p.evaluate(() => window.__app.load().slinks.length)) === 2, 'signed-in: added directly');
+ok(
+  (await p.evaluate(() => JSON.parse(localStorage.getItem('slink:v1')).slinks.length)) === 2,
+  'signed-in: added directly',
+);
 
 // Mobile
 const m = await b.newPage({ viewport: { width: 390, height: 844 } });
