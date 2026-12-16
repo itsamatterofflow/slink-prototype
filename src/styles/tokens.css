@@ -1,0 +1,56 @@
+/* Design tokens for Slink.
+ * Colors: Figma variables (get_variable_defs on "home v2a" 13:215, cached in .figma-cache/).
+ * Type: fonts frame 54:176. Figma uses Lota Grotesque (commercial, Los Andes); it is listed first
+ * so it renders when installed/licensed, with Figtree (free, closest match) as the web fallback.
+ * Button labels use Poppins (free). */
+:root {
+  /* Figma variables (names in comments) */
+  --color-navy: #221952; /* 01 — body text, dark sections */
+  --color-purple-deep: #421e8d; /* 02 — headings */
+  --color-bg: #f7f7f7; /* 03 */
+  --color-purple: #ae62ff; /* 04 — accent ("Slink" highlight, purple section) */
+  --color-white: #ffffff; /* 05 */
+  --color-sky: #82d6ff; /* 06 — primary button */
+  --color-pink: #ff73de; /* 07 */
+  --color-yellow: #ffc900; /* tertiary */
+
+  /* Local additions (not Figma variables) — read from screenshots */
+  --color-disabled-bg: #e6e5ea;
+  --color-disabled-fg: #ffffff;
+  --color-muted: #7d7896; /* "YOUR URL" label */
+  --color-border: #e3e1ea;
+  --color-error: #c4314b;
+
+  --font-sans: 'Lota Grotesque', 'Figtree', system-ui, sans-serif;
+  --font-label: 'Poppins', 'Figtree', system-ui, sans-serif;
+
+  /* Type scale (Figma name → size / line-height) */
+  --text-h1: clamp(2.5rem, 1.6rem + 3.2vw, 5.25rem); /* Header 1: 84 Bold */
+  --text-display: clamp(2.25rem, 1.6rem + 2.6vw, 4rem); /* Sub-header: 64 Black / 79 */
+  --text-h2: clamp(2rem, 1.3rem + 2.6vw, 4.375rem); /* Header 2: 70 SemiBold / 72 */
+  --text-h3: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); /* Header 3: 36 Bold */
+  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); /* Text 3: 24 / 31 */
+  --text-md: 1rem; /* Text 2: 16 SemiBold */
+  --text-label: 0.75rem; /* Text 1: Poppins 12 Bold uppercase */
+
+  --radius-input: 8px;
+  --radius-card: 24px;
+  --radius-section: 48px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --page-max: 1200px;
+  --page-gutter: clamp(20px, 5vw, 120px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --focus-ring: 0 0 0 3px var(--color-white), 0 0 0 5px var(--color-purple);
+}

@@ -3,8 +3,8 @@
 ## 0. Status
 
 - Design source: Figma link mode — (Figma file "Slink", link kept locally) (file key `(local)`). No .fig. Cached MCP output in `.figma-cache/`, reference PNGs in `design-reference/`.
-- Figma calls used: 10 (1 session, 3 metadata, 4 screenshots, 1 variables, +1 session ack). No rate limit hit.
-- Last updated: 2026-12-16. Current step: **1 — plan written, waiting for approval + answers.**
+- Figma calls used: 11 (1 session, 3 metadata, 4 screenshots, 1 variables, 1 design context). No rate limit hit.
+- Last updated: 2026-12-16. Current step: **2 done (scaffold)** → next: **3 core components + assets**.
 
 **Brief (from the user, 2026-12-16):** the site lives on GitHub (Pages). It opens on the landing page; the hero URL input + CLAIM YOUR SLINK button opens the link-creation app, which should feel like a working link shortener. No dashboard design yet — build it later; until then OPEN DASHBOARD goes to a labelled placeholder.
 
@@ -59,7 +59,7 @@ Best practices per step: validation on blur, disabled→enabled buttons as in Fi
 | Stack | React + Vite, react-router, plain CSS + tokens.css, Motion | Skill default; small marketing site + one flow |
 | Data | localStorage behind `src/utils/storage.js`, fake delays | No backend in the design |
 | Flow structure | One route with internal steps (URL `?step=`) | Left panel is shared; back button works |
-| Taken/premium logic | Seeded taken list (`chocolate`, `shop`, …); keywords ≤ 4 chars = premium | Matches the "short and unique" copy; makes all Figma states reachable |
+| Taken/premium logic | Seeded taken list of popular business keywords; keywords ≤ 4 chars = premium | User answer 2; makes all Figma states reachable |
 
 ## 4. Folder structure
 
@@ -78,6 +78,16 @@ design-reference/  (Figma screenshots)
 
 ## 5. Open questions and deviations from Figma
 
-See chat (Step 1 questions). Deviations will be logged here as they happen.
+Answers (2026-12-16):
+1. Pricing follows the sign-up flow: free Slink active 30 days, standard $99/year, premium $999/year. **Deviation:** landing price card $19.99 → $99.
+2. Premium = keyword of 4 characters or fewer. Taken list = popular business keywords (e.g. chocolate, coffee, pizza, deals, coupons, careers, booking, giveaway, newsletter, discount, menu-specials…).
+3. Mobile: adapt the desktop design down to 375 (not in Figma; logged per screen).
+4. Nav: replace the six "Section" placeholders with real names → How it works · Why Slink · Subslinks · Pricing · FAQ · Contact (anchors). **Deviation** from Figma placeholder copy. LOGIN → placeholder page.
+5. Fonts: closest free (Google Fonts) match to the Figma fonts.
+6. (No answer → default) Video tile, Contact/Terms/Privacy: simple labelled placeholders.
+
+Deviations:
 - Copy fix: "completley" (04a) → "completely" (04b already has it right).
-- Pricing inconsistency in Figma: landing page says $19.99/yr, flow says standard $99/yr and premium $999/yr, and 04a says free for 30 days. Awaiting answer.
+- Landing price card $19.99 → $99/year (answer 1).
+- Nav "Section" ×6 → named anchors (answer 4).
+- Font: Lota Grotesque (commercial) is first in the stack; Figtree (Google, free) is the web fallback until licensed webfont files are added. Poppins kept for button labels.
