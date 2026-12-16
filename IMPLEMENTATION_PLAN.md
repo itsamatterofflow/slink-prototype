@@ -1,0 +1,81 @@
+# Slink prototype: implementation plan
+
+## 0. Status
+
+- Design source: Figma link mode — (Figma file "Slink", link kept locally) (file key `(local)`). No .fig. Cached MCP output in `.figma-cache/`, reference PNGs in `design-reference/`.
+- Figma calls used: 10 (1 session, 3 metadata, 4 screenshots, 1 variables, +1 session ack). No rate limit hit.
+- Last updated: 2026-12-16. Current step: **1 — plan written, waiting for approval + answers.**
+
+## 1. Inventory
+
+| Page | What's on it | Key frames (node ids) |
+| ---- | ------------ | --------------------- |
+| cover (0:1) | Cover illustration only | — |
+| inspiration (0:2) | Mood board (not read; not needed for build) | — |
+| flow (0:10) | "Create a Slink" flow, 11 desktop states (1440×1080) + one screenshot of the old site's sign-up (`01`, 67:1880, labelled "Original Design") | 01a 0:691 → 06 7:2072 |
+| website (13:200) | `home v2a` (13:215) — new 1440×5126 landing page. `original home` (13:213) is a screenshot of the old site (reference only). Loose `main artwork` (157:298), `Group 169` (160:317) | 13:215 |
+| global components (0:1894) | button (primary/secondary/tertiary), input (placeholder/focused), badge large/small, box, accordion (open/closed), icons (info, eye, chevron, play, circle check/blank), "slinky" squiggle divider, color scheme, fonts | 3:488, 3:486, 3:485, 0:1933, 3:487, 3:435, 3:484, 3:434 |
+
+**Landing page (13:215) sections:** nav (logo, 6× "Section" links, LOGIN) → hero "Use Smarter Links Everyone Will Remember" + URL input + CLAIM YOUR SLINK → yellow "How to Slink" (Assign / Reserve / Share) → "Own your words and turn them into Slinks" (cards + video tile) → purple "Get the most out of your Slink" (subslink pills) → navy "Slinks and subslinks can redirect to anything that has a URL" + $19.99/year pricing card → FAQ accordion (4) → footer (Contact Us, Terms, Privacy).
+
+**Create-a-Slink flow (all share a left "How to Slink" panel + GO BACK starburst):**
+
+| Frame | State |
+| ----- | ----- |
+| 01a 0:691 | Your URL shown; keyword input empty; CLAIM SLINK disabled |
+| 01b 0:599 | Keyword "chocolate" typed; CLAIM SLINK enabled |
+| 01c 0:507 | CHECKING… (loading) |
+| 02a 5:766 | "slink.com/chocolate is taken. Try another keyword." + info icon; TRY AGAIN |
+| 02b 0:76 | New keyword "chocolate-bar" typed |
+| 03 0:494 | Modal "Hey, that's a Premium Slink!" $999/yr, must tick checkbox; GO BACK / CONTINUE |
+| 04a 0:387 | "Will point to slink.com/chocolate-bar"; free = 30 days, email input empty; CONTINUE disabled |
+| 04b 0:280 | Email filled; CONTINUE enabled |
+| 05a 0:185 | "Finish creating your free account": first/last name, password (eye toggle), rules hint; FINISH SIGN UP disabled |
+| 05b 6:887 | Filled; enabled |
+| 06 7:2072 | "Account created. Continue to the dashboard…" OPEN DASHBOARD |
+
+**Tokens (Figma variables):** 01 `#221952` (navy/text), 02 `#421E8D` (deep purple), 03 `#F7F7F7` (bg), 04 `#AE62FF` (purple accent), 05 `#FFFFFF`, 06 `#82D6FF` (sky / primary button), 07 `#FF73DE` (pink), tertiary `#FFC900` (yellow). One mode (no dark). Type: rounded geometric display + humanist sans — family names to be read in Step 2 (one `get_design_context` on the fonts frame 54:176). Radii: pill buttons/badges, 8px inputs, ~40px section corners.
+**Assets:** "~Slink." wordmark + sparkle, illustrated characters, squiggle divider, starbursts, decorative shapes → export via `download_assets` (never redraw).
+**Not designed:** dashboard (target of OPEN DASHBOARD), login, mobile layouts (everything is 1440 desktop), Contact/Terms/Privacy, the "Section" nav targets, video modal, FAQ copy beyond 1 answer, how the flow is entered with the hero URL (implied), premium-keyword rule.
+
+## 2. Steps (one commit each, stop and check in after each)
+
+1. Scaffold: Vite + React + router, ESLint 9 + jsx-a11y + Prettier, `tokens.css` from the variables above, fonts, base.css, 404, error boundary, Demo panel.
+2. Core components + assets: Button (primary/secondary/tertiary/disabled/loading), TextField (placeholder/focused/error/password eye), Badge/Pill, Accordion, Dialog, Starburst "Go back", Squiggle divider, Logo, icon map; export illustrations.
+3. Landing page (`/`): all sections, hero URL input validates and hands off to the flow, FAQ accordion, anchor nav, responsive down to 375.
+4. Create-a-Slink flow (`/create`): states 01a→06 as one stepper with real behavior — keyword validation (slug chars), fake availability check (loading → taken / premium / available from a seeded list), premium dialog with required checkbox, email validation, account form with password rules + show/hide, success. GO BACK steps back. Playwright click-through script.
+5. Undesigned screens (per your answers): dashboard / login placeholders or designed from existing patterns.
+6. QA pass: axe, keyboard, reduced motion, 375/768/1280, mismatch list.
+7. README, Vitest tests (slug + password + email validation, storage), deploy (ask first).
+
+Best practices per step: validation on blur, disabled→enabled buttons as in Figma, loading states, focus moved to the new step heading, `aria-live` for "taken" messages, dialog focus trap, reduced motion for decorative animation.
+
+## 3. Choices
+
+| Decision | Choice | Why |
+| -------- | ------ | --- |
+| Stack | React + Vite, react-router, plain CSS + tokens.css, Motion | Skill default; small marketing site + one flow |
+| Data | localStorage behind `src/utils/storage.js`, fake delays | No backend in the design |
+| Flow structure | One route with internal steps (URL `?step=`) | Left panel is shared; back button works |
+| Taken/premium logic | Seeded taken list (`chocolate`, `shop`, …); keywords ≤ 4 chars = premium | Matches the "short and unique" copy; makes all Figma states reachable |
+
+## 4. Folder structure
+
+```
+src/
+  main.jsx  App.jsx  routes.jsx
+  styles/ tokens.css base.css
+  components/ Button TextField Accordion Dialog Pill Starburst Squiggle Logo Icon DemoPanel
+  pages/ Home/ (sections) CreateSlink/ (steps) NotFound
+  utils/ storage.js validation.js iconMap.js
+  seed/ demo states
+  assets/ (exported from Figma)
+scripts/qa/ flow-create.mjs shoot.mjs
+design-reference/  (Figma screenshots)
+```
+
+## 5. Open questions and deviations from Figma
+
+See chat (Step 1 questions). Deviations will be logged here as they happen.
+- Copy fix: "completley" (04a) → "completely" (04b already has it right).
+- Pricing inconsistency in Figma: landing page says $19.99/yr, flow says standard $99/yr and premium $999/yr, and 04a says free for 30 days. Awaiting answer.
