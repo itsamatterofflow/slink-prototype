@@ -2,9 +2,10 @@
 
 ## 0. Status
 
-- Design source: Figma link mode — (Figma file "Slink", link kept locally) (file key `(local)`). No .fig. Cached MCP output in `.figma-cache/`, reference PNGs in `design-reference/`.
+- Design source: Figma link mode (file "Slink"; URL + file key kept locally in `.figma-cache/source.txt`, not committed). No .fig. Cached MCP output in `.figma-cache/`, reference PNGs in `design-reference/` (both local only).
 - Figma calls used: 27 (1 session, 3 metadata, 5 screenshots, 1 variables, 8 design context incl. 1 failed on a page node, 9 download_assets). No rate limit hit.
-- Last updated: 2026-12-16. Current step: plan §2 steps 1–3 done (scaffold, components, landing page) → next: **4 create-a-Slink flow**.
+- Last updated: 2026-12-16. Repo: https://github.com/itsamatterofflow/slink-prototype (public) · Site: https://itsamatterofflow.github.io/slink-prototype/
+- Current step: plan §2 steps 1–3 done (scaffold, components, landing page) → next: **4 create-a-Slink flow**.
 
 **Brief (from the user, 2026-12-16):** the site lives on GitHub (Pages). It opens on the landing page; the hero URL input + CLAIM YOUR SLINK button opens the link-creation app, which should feel like a working link shortener. No dashboard design yet — build it later; until then OPEN DASHBOARD goes to a labelled placeholder.
 

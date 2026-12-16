@@ -4,3 +4,4 @@ dist/
 .fig-cache/
 *.fig
 .DS_Store
+design-reference/
