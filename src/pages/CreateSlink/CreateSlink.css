@@ -1,0 +1,283 @@
+/* Create a Slink — Figma frames 1440×1080. Left panel 700 wide (Group 175), content at x=788. */
+.create {
+  display: grid;
+  grid-template-columns: minmax(480px, 700px) 1fr;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+.accent {
+  color: var(--color-purple);
+}
+.accent-deep {
+  color: var(--color-purple-deep);
+}
+
+/* Left panel */
+.howpanel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  padding: 49px 96px 140px;
+  border-radius: 0 150px 150px 0;
+  background: var(--color-white);
+  overflow: hidden;
+}
+.howpanel__logo {
+  justify-self: start;
+  font-family: var(--font-label);
+  font-weight: 600;
+}
+.howpanel__body {
+  align-self: center;
+  width: min(508px, 100%);
+  margin: 0 auto;
+}
+.howpanel__title {
+  rotate: -2deg;
+  text-align: center;
+  font-size: clamp(44px, 4.4vw, 64px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+}
+.howpanel__slink {
+  position: relative;
+  display: inline-block;
+  color: var(--color-purple-deep);
+}
+.howpanel__squiggle {
+  position: absolute;
+  left: 2%;
+  right: -2%;
+  bottom: -6px;
+  width: auto;
+}
+.howpanel__steps {
+  display: grid;
+  gap: 28px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.howpanel__step {
+  position: relative;
+}
+.howpanel__step--1 {
+  margin-left: 14px;
+}
+.howpanel__step--2 {
+  margin: 0 30px 0 60px;
+}
+.howpanel__star {
+  position: absolute;
+  left: -14px;
+  bottom: -24px;
+}
+.howpanel__star--2 {
+  left: -24px;
+  rotate: 22deg;
+}
+.howpanel__arrow {
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  width: 98px;
+  rotate: 149deg;
+  scale: -1 1;
+}
+.howpanel__deco {
+  position: absolute;
+  width: 192px;
+  pointer-events: none;
+}
+.howpanel__deco--top {
+  top: 50px;
+  right: 64px;
+  rotate: 180deg;
+}
+.howpanel__deco--bottom {
+  bottom: 62px;
+  right: 64px;
+  scale: -1 1;
+}
+
+/* Right content */
+.create__main {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding: 80px clamp(24px, 6vw, 88px) 120px;
+}
+.create__content {
+  width: min(610px, 100%);
+}
+.create__summary {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+}
+.create__summary dt {
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+}
+.create__summary dd {
+  margin: 4px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+.create__url {
+  overflow-wrap: anywhere;
+}
+.create__divider {
+  margin: 32px 0 38px;
+}
+.step {
+  display: grid;
+  gap: 26px;
+}
+.step__title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-navy);
+}
+.step__title:focus,
+.step__title:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.step__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.step__row .field__input {
+  padding-right: 16px;
+}
+.step .field__prefix {
+  font-size: 24px;
+  font-weight: 700;
+}
+.step__actions {
+  display: flex;
+  gap: 16px;
+}
+.create__goback {
+  position: fixed;
+  left: 46px;
+  bottom: 50px;
+  z-index: 5;
+}
+
+/* Premium dialog — Figma 03 (0:494) */
+.premium {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+.premium__title {
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--color-purple-deep);
+  max-width: 320px;
+}
+.premium__text {
+  font-size: 20px;
+  line-height: 1.45;
+}
+.premium__error {
+  font-weight: 700;
+  color: var(--color-purple-deep);
+}
+.premium__actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* Tablet & mobile — adapted, not in Figma */
+@media (max-width: 1100px) {
+  .create {
+    grid-template-columns: 1fr;
+  }
+  .howpanel {
+    min-height: 0;
+    padding: 24px var(--page-gutter) 56px;
+    border-radius: 0 0 48px 48px;
+  }
+  .howpanel__body {
+    margin-top: 24px;
+  }
+  .howpanel__deco--top {
+    width: 120px;
+    top: 8px;
+    right: 16px;
+  }
+  .howpanel__deco--bottom {
+    display: none;
+  }
+  .howpanel__arrow {
+    display: none;
+  }
+  .create__main {
+    align-content: start;
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+  .create__content {
+    margin: 0 auto;
+  }
+  .create__goback {
+    position: static;
+    justify-self: start;
+    margin-top: 40px;
+    scale: 0.85;
+  }
+}
+@media (max-width: 600px) {
+  .howpanel__deco--top {
+    display: none;
+  }
+  .howpanel__steps {
+    margin-top: 28px;
+  }
+  .howpanel .slantbox {
+    font-size: 16px;
+    padding: 18px 20px;
+  }
+  .step__row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .step .field__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .step .field__prefix {
+    font-size: 18px;
+  }
+  .step__title {
+    font-size: 20px;
+  }
+  .create__summary dd {
+    font-size: 18px;
+  }
+  .premium__title {
+    font-size: 30px;
+  }
+  .premium__text {
+    font-size: 17px;
+  }
+  .premium__actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

@@ -30,3 +30,10 @@
   background: var(--color-white);
   box-shadow: 0 6px 24px rgb(34 25 82 / 0.18);
 }
+.demo-panel__tip {
+  max-width: 220px;
+  margin: 4px 4px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-navy);
+}

@@ -21,3 +21,25 @@ export function validateUrl(input) {
     return 'That doesn’t look like a web address. Try something like yoursite.com/page.';
   return '';
 }
+
+export function validateEmail(input) {
+  const v = (input || '').trim();
+  if (!v) return 'Enter your email address.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter an email like name@example.com.';
+  return '';
+}
+
+export function validateName(input, which) {
+  return (input || '').trim() ? '' : `Enter your ${which} name.`;
+}
+
+// Figma 05a: at least 8 characters, one capital, one lowercase, and a special character.
+export const PASSWORD_SPECIALS = '?!@#$%_()-';
+export function validatePassword(pw = '') {
+  if (pw.length < 8) return 'Use at least 8 characters.';
+  if (!/[A-Z]/.test(pw)) return 'Add a capital letter.';
+  if (!/[a-z]/.test(pw)) return 'Add a lowercase letter.';
+  if (![...pw].some((c) => PASSWORD_SPECIALS.includes(c)))
+    return 'Add a special character such as ? ! @ # $ % _ ( ) -';
+  return '';
+}

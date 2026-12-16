@@ -1,6 +1,7 @@
 // Figma: input (3:486) — placeholder 0:1963, focused 0:1966. Error state (info icon) from
 // create slink 02a 5:766; password eye from 05a 0:185.
-// Props: id, label, hideLabel, prefix (e.g. "slink.com/"), hint, error, type, size='md'|'sm',
+// Props: id, label, hideLabel, prefix (e.g. "slink.com/"), hint, error, flagged (info icon
+// without an error message, e.g. keyword taken), type, size='md'|'sm',
 // ...input props. Error and hint are linked with aria-describedby.
 import { forwardRef, useState } from 'react';
 import Icon from './Icon.jsx';
@@ -14,6 +15,7 @@ const TextField = forwardRef(function TextField(
     prefix,
     hint,
     error,
+    flagged = false,
     type = 'text',
     size = 'md',
     className = '',
@@ -57,7 +59,7 @@ const TextField = forwardRef(function TextField(
               <Icon name="eye outline" />
             </button>
           )}
-          {!isPassword && error && (
+          {!isPassword && (error || flagged) && (
             <span className="field__adornment">
               <Icon name="info outline" />
             </span>

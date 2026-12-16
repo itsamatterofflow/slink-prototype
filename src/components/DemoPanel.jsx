@@ -26,6 +26,10 @@ export default function DemoPanel() {
           <button type="button" onClick={reset}>
             Reset demo
           </button>
+          <p className="demo-panel__tip">
+            Try keywords: <b>chocolate</b> (taken) · <b>shop</b> (premium) · <b>chocolate-bar</b>{' '}
+            (available)
+          </p>
         </div>
       )}
     </aside>

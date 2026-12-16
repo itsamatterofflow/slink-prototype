@@ -34,7 +34,9 @@
   display: inline-grid;
   place-items: center;
   background: url('../assets/shapes/star-12.svg') center / contain no-repeat;
+  padding-top: 2px;
   color: var(--color-purple);
-  font-weight: 800;
-  font-size: 20px;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 18px;
 }

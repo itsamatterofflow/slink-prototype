@@ -3,9 +3,9 @@
 ## 0. Status
 
 - Design source: Figma link mode (file "Slink"; URL + file key kept locally in `.figma-cache/source.txt`, not committed). No .fig. Cached MCP output in `.figma-cache/`, reference PNGs in `design-reference/` (both local only).
-- Figma calls used: 27 (1 session, 3 metadata, 5 screenshots, 1 variables, 8 design context incl. 1 failed on a page node, 9 download_assets). No rate limit hit.
+- Figma calls used: 28 (1 session, 3 metadata, 5 screenshots, 1 variables, 9 design context incl. 1 failed on a page node, 9 download_assets). No rate limit hit.
 - Last updated: 2026-12-16. Repo: https://github.com/itsamatterofflow/slink-prototype (public) · Site: https://itsamatterofflow.github.io/slink-prototype/
-- Current step: plan §2 steps 1–3 done (scaffold, components, landing page) → next: **4 create-a-Slink flow**.
+- Current step: plan §2 steps 1–5 done (scaffold, components, landing, create-a-Slink flow, dashboard placeholder) → next: **6 QA pass**.
 
 **Brief (from the user, 2026-12-16):** the site lives on GitHub (Pages). It opens on the landing page; the hero URL input + CLAIM YOUR SLINK button opens the link-creation app, which should feel like a working link shortener. No dashboard design yet — build it later; until then OPEN DASHBOARD goes to a labelled placeholder.
 
@@ -95,6 +95,13 @@ Deviations:
 - Landing: video tile opens a "Video coming soon" dialog; CHOOSE YEARLY jumps to the hero claim form; START SLINKING badge focuses the URL field; footer links → placeholder pages; © line added to footer.
 - Landing: illustrations are Figma SVG exports with the page/frame background rects removed. Hero art is clipped at the page edge as in Figma.
 - Landing: mobile/tablet layouts (≤1100, ≤900, ≤480) adapted — nav collapses to a menu, sections stack, pills wrap, price card no longer overlaps the FAQ.
+- Create flow: one route `/create?url=…&step=keyword|email|account|done`; browser Back moves between steps; GO BACK starburst = previous step (home from the first/last step). No `url` → back to the landing claim form.
+- Create flow demo script: chocolate (taken) → shop (premium dialog) → chocolate-bar (available, free). Tip lives in the Demo panel, not on the page.
+- Create flow: Figma shows the premium dialog after "chocolate-bar"; here it appears for ≤4-character keywords (answer 2), e.g. "shop".
+- Create flow: premium dialog CONTINUE stays enabled as in Figma but asks you to tick the box first; email step has premium wording (not in Figma); signed-in visitors skip email/account and see "Slink added to your account" (not in Figma).
+- Create flow: field validation (keyword characters, email format, names, password rules) with messages under the field; info icon in the field for a taken keyword, as in 02a.
+- Create flow mobile (≤1100): panel becomes a header with rounded bottom; decorations/arrow hidden on small screens; GO BACK sits below the form.
+- Dashboard: placeholder that lists the Slinks saved in this browser (keyword, target, plan, expiry) — real design pending.
 - Copy fix: "completley" (04a) → "completely" (04b already has it right).
 - Landing price card $19.99 → $99/year (answer 1).
 - Nav "Section" ×6 → named anchors (answer 4).

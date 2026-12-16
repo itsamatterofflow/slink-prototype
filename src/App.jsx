@@ -5,7 +5,8 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import DemoPanel from './components/DemoPanel.jsx';
 
 const Home = lazy(() => import('./pages/Home/Home.jsx'));
-const CreateSlink = lazy(() => import('./pages/CreateSlink.jsx'));
+const CreateSlink = lazy(() => import('./pages/CreateSlink/CreateSlink.jsx'));
+const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 const Placeholder = lazy(() => import('./pages/Placeholder.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 const ComponentGallery = import.meta.env.DEV
@@ -26,7 +27,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/create" element={<CreateSlink />} />
-              <Route path="/dashboard" element={<Placeholder title="Dashboard" />} />
+              <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/login" element={<Placeholder title="Log in" />} />
               <Route path="/contact" element={<Placeholder title="Contact us" />} />
               <Route path="/terms" element={<Placeholder title="Terms and Conditions" />} />
