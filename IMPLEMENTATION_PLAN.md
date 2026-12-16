@@ -6,6 +6,8 @@
 - Figma calls used: 10 (1 session, 3 metadata, 4 screenshots, 1 variables, +1 session ack). No rate limit hit.
 - Last updated: 2026-12-16. Current step: **1 — plan written, waiting for approval + answers.**
 
+**Brief (from the user, 2026-12-16):** the site lives on GitHub (Pages). It opens on the landing page; the hero URL input + CLAIM YOUR SLINK button opens the link-creation app, which should feel like a working link shortener. No dashboard design yet — build it later; until then OPEN DASHBOARD goes to a labelled placeholder.
+
 ## 1. Inventory
 
 | Page | What's on it | Key frames (node ids) |
@@ -42,11 +44,11 @@
 
 1. Scaffold: Vite + React + router, ESLint 9 + jsx-a11y + Prettier, `tokens.css` from the variables above, fonts, base.css, 404, error boundary, Demo panel.
 2. Core components + assets: Button (primary/secondary/tertiary/disabled/loading), TextField (placeholder/focused/error/password eye), Badge/Pill, Accordion, Dialog, Starburst "Go back", Squiggle divider, Logo, icon map; export illustrations.
-3. Landing page (`/`): all sections, hero URL input validates and hands off to the flow, FAQ accordion, anchor nav, responsive down to 375.
+3. Landing page (`/`, the entry point): all sections; hero URL input validates the URL and CLAIM YOUR SLINK opens `/create` with it as "Your URL"; FAQ accordion, anchor nav, responsive down to 375.
 4. Create-a-Slink flow (`/create`): states 01a→06 as one stepper with real behavior — keyword validation (slug chars), fake availability check (loading → taken / premium / available from a seeded list), premium dialog with required checkbox, email validation, account form with password rules + show/hide, success. GO BACK steps back. Playwright click-through script.
-5. Undesigned screens (per your answers): dashboard / login placeholders or designed from existing patterns.
+5. Dashboard: placeholder page now (shows the new slink + target, clearly labelled "not designed yet"); real dashboard later when designed. Login: per your answer.
 6. QA pass: axe, keyboard, reduced motion, 375/768/1280, mismatch list.
-7. README, Vitest tests (slug + password + email validation, storage), deploy (ask first).
+7. README, Vitest tests (slug + password + email validation, storage), deploy to GitHub Pages (ask before creating the repo / making it public; base-path + 404.html setup from lessons.md).
 
 Best practices per step: validation on blur, disabled→enabled buttons as in Figma, loading states, focus moved to the new step heading, `aria-live` for "taken" messages, dialog focus trap, reduced motion for decorative animation.
 
