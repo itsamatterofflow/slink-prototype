@@ -34,7 +34,7 @@
 
   --radius-input: 8px;
   --radius-card: 24px;
-  --radius-section: 48px;
+  --radius-section: clamp(48px, 8vw, 120px);
   --radius-pill: 999px;
 
   --space-1: 4px;

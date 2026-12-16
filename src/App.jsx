@@ -4,7 +4,7 @@ import { MotionConfig } from 'motion/react';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import DemoPanel from './components/DemoPanel.jsx';
 
-const Home = lazy(() => import('./pages/Home.jsx'));
+const Home = lazy(() => import('./pages/Home/Home.jsx'));
 const CreateSlink = lazy(() => import('./pages/CreateSlink.jsx'));
 const Placeholder = lazy(() => import('./pages/Placeholder.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));

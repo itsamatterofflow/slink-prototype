@@ -3,8 +3,8 @@
 ## 0. Status
 
 - Design source: Figma link mode — (Figma file "Slink", link kept locally) (file key `(local)`). No .fig. Cached MCP output in `.figma-cache/`, reference PNGs in `design-reference/`.
-- Figma calls used: 22 (1 session, 3 metadata, 4 screenshots, 1 variables, 8 design context incl. 1 failed on a page node, 5 download_assets). No rate limit hit.
-- Last updated: 2026-12-16. Current step: plan §2 steps 1–2 done (scaffold, core components) → next: **3 landing page**.
+- Figma calls used: 27 (1 session, 3 metadata, 5 screenshots, 1 variables, 8 design context incl. 1 failed on a page node, 9 download_assets). No rate limit hit.
+- Last updated: 2026-12-16. Current step: plan §2 steps 1–3 done (scaffold, components, landing page) → next: **4 create-a-Slink flow**.
 
 **Brief (from the user, 2026-12-16):** the site lives on GitHub (Pages). It opens on the landing page; the hero URL input + CLAIM YOUR SLINK button opens the link-creation app, which should feel like a working link shortener. No dashboard design yet — build it later; until then OPEN DASHBOARD goes to a labelled placeholder.
 
@@ -90,6 +90,10 @@ Deviations:
 - Components: pills, accordion and boxes drawn in CSS (plain rounded rects + 2px border) so they stretch with text; sparkle, stars, starburst, slant box, wave and icons are the Figma SVGs. Wave = Figma "slinky" segment rotated to horizontal and tiled.
 - Field errors: bold deep purple + info icon (Figma has no red); no error color added.
 - Dev-only `/components` gallery (not in production build) + `scripts/qa/flow-components.mjs`.
+- Landing: FAQ questions 2–4 + answers written (Figma has "Frequently asked question?" placeholders); Q1 answer is Figma's copy (typo "slink owners" → "slink owner’s", "setup" → "set up").
+- Landing: video tile opens a "Video coming soon" dialog; CHOOSE YEARLY jumps to the hero claim form; START SLINKING badge focuses the URL field; footer links → placeholder pages; © line added to footer.
+- Landing: illustrations are Figma SVG exports with the page/frame background rects removed. Hero art is clipped at the page edge as in Figma.
+- Landing: mobile/tablet layouts (≤1100, ≤900, ≤480) adapted — nav collapses to a menu, sections stack, pills wrap, price card no longer overlaps the FAQ.
 - Copy fix: "completley" (04a) → "completely" (04b already has it right).
 - Landing price card $19.99 → $99/year (answer 1).
 - Nav "Section" ×6 → named anchors (answer 4).
