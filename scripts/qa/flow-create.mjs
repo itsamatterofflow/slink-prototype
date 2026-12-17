@@ -10,7 +10,11 @@ const errs = [];
 const ok = (c, msg) => (c ? console.log('ok  ', msg) : errs.push('FAIL ' + msg));
 const p = await b.newPage({ viewport: { width: 1440, height: 1080 } });
 p.on('pageerror', (e) => errs.push(e.message));
-p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+// GitHub Pages serves deep links via 404.html with a 404 status: ignore that one.
+p.on(
+  'console',
+  (m) => m.type() === 'error' && !/status of 404/.test(m.text()) && errs.push(m.text()),
+);
 const shot = async (name) => dir && (await p.screenshot({ path: `${dir}/create-${name}.png` }));
 const btn = (name) => p.getByRole('button', { name, exact: true });
 

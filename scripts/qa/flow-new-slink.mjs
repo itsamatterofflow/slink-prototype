@@ -86,7 +86,7 @@ ok(true, 'visitor: account created');
 await seed('Reset demo');
 await p.goto(base + '/new-slink');
 await btn('Go back').click();
-await p.waitForURL((u) => /\/(slink-prototype\/)?$/.test(new URL(u).pathname));
+await p.waitForURL((u) => /^\/(slink-prototype\/?)?$/.test(new URL(u).pathname));
 ok(true, 'visitor: Go back from url step → home');
 
 const m = await b.newPage({ viewport: { width: 375, height: 812 } });
