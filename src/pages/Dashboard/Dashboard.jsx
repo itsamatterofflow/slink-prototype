@@ -70,7 +70,7 @@ export default function Dashboard() {
       <header className="dash__nav">
         <Logo />
         <div className="dash__nav-end">
-          <Button as={Link} to="/#claim" size="sm">
+          <Button as={Link} to="/new-slink" size="sm">
             Claim a new Slink
           </Button>
           {account && (
@@ -146,7 +146,7 @@ export default function Dashboard() {
           <div className="dash__empty">
             <h2>You don’t have any Slinks yet.</h2>
             <p>Paste a long link, pick a word, and share it everywhere.</p>
-            <Button as={Link} to="/#claim">
+            <Button as={Link} to="/new-slink">
               Claim your Slink
             </Button>
           </div>

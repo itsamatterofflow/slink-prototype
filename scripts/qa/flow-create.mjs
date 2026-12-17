@@ -17,8 +17,8 @@ const btn = (name) => p.getByRole('button', { name, exact: true });
 await p.goto(base + '/');
 await p.evaluate(() => localStorage.removeItem('slink:v1')); // works on dev and production
 await p.goto(base + '/create');
-await p.waitForURL(/#claim$/);
-ok(true, 'no URL → back to the claim form');
+await p.waitForURL(/\/new-slink$/);
+ok(true, 'no URL → standalone /new-slink page');
 
 await p.goto(`${base}/create?url=${encodeURIComponent(target)}`);
 await p.locator('h1', { hasText: 'What word would you like' }).waitFor();

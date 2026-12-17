@@ -27,6 +27,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/create" element={<CreateSlink />} />
+              <Route path="/new-slink" element={<CreateSlink standalone />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/login" element={<Placeholder title="Log in" />} />
               <Route path="/contact" element={<Placeholder title="Contact us" />} />

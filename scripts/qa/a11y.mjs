@@ -39,6 +39,7 @@ await p.evaluate(() => localStorage.removeItem('slink:v1'));
 for (const [route, name] of [
   ['/', 'landing'],
   ['/dashboard', 'dashboard (empty)'],
+  ['/new-slink', 'new slink: url step'],
   ['/login', 'login placeholder'],
   ['/nope', '404'],
 ]) {

@@ -1,6 +1,6 @@
 // Click-through for the dashboard (not in Figma). Seeds the "steady" demo state, then: stats,
 // banner, copy, edit destination (invalid → valid), add subslink, pack limit, remove, upgrade,
-// delete, empty state. Usage: node scripts/qa/flow-dashboard.mjs [baseUrl] [shotDir]
+// delete, empty state. Works against dev or the live site. Usage: node scripts/qa/flow-dashboard.mjs [baseUrl] [shotDir]
 import { chromium } from 'playwright';
 const base = process.argv[2] || 'http://localhost:5173';
 const dir = process.argv[3];
@@ -11,14 +11,28 @@ const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 } });
 await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(base).origin });
 const p = await ctx.newPage();
 p.on('pageerror', (e) => errs.push(e.message));
-p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+// GitHub Pages serves deep links (/dashboard) via 404.html with a 404 status: ignore that one.
+p.on(
+  'console',
+  (m) => m.type() === 'error' && !/status of 404/.test(m.text()) && errs.push(m.text()),
+);
+p.on('response', (r) => {
+  if (r.status() >= 400 && r.request().resourceType() !== 'document')
+    errs.push(`${r.status()} ${r.url()}`);
+});
 const shot = async (name) =>
   dir && (await p.screenshot({ path: `${dir}/dash-${name}.png`, fullPage: true }));
 const toast = () => p.locator('.toast').textContent();
+// Seeds through the Demo panel (works on dev and production; window.__app is dev-only).
+const seed = async (page, label) => {
+  await page.getByRole('button', { name: 'Demo', exact: true }).click();
+  await page.getByRole('button', { name: label }).click();
+  await page.getByRole('button', { name: 'Demo', exact: true }).click();
+};
 const card = (k) => p.locator('article', { has: p.locator('h2', { hasText: `slink.com/${k}` }) });
 
 await p.goto(base + '/');
-await p.evaluate(() => window.__app.seed('steady'));
+await seed(p, /^Busy account/);
 await p.goto(base + '/dashboard');
 await p.locator('h1', { hasText: 'Hi Maya' }).waitFor();
 ok(await p.evaluate(() => document.activeElement.id === 'dash-title'), 'focus on heading');
@@ -53,7 +67,18 @@ ok(
   'edit: saved + normalized',
 );
 ok(
-  await p.evaluate(() => document.activeElement.textContent.startsWith('Edit destination')),
+  await p
+    .waitForFunction(
+      () => document.activeElement.textContent.startsWith('Edit destination'),
+      null,
+      {
+        timeout: 2000,
+      },
+    )
+    .then(
+      () => true,
+      () => false,
+    ),
   'edit: focus back on Edit',
 );
 
@@ -110,15 +135,14 @@ ok((await p.locator('.dash__banner').count()) === 0, 'no free Slinks → no bann
 ok(await p.evaluate(() => document.activeElement.id === 'dash-title'), 'delete: focus → heading');
 await p.keyboard.press('Escape');
 
-await p.evaluate(() => window.__app.seed('fresh'));
-await p.reload();
+await seed(p, 'Reset demo');
 await p.getByText('You don’t have any Slinks yet.').waitFor();
 ok(await p.getByRole('link', { name: 'Claim your Slink' }).isVisible(), 'empty state');
 await shot('empty');
 
 const m = await b.newPage({ viewport: { width: 375, height: 812 } });
 await m.goto(base + '/');
-await m.evaluate(() => window.__app.seed('steady'));
+await seed(m, /^Busy account/);
 await m.goto(base + '/dashboard');
 await m.locator('article').first().waitFor();
 ok(
