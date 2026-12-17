@@ -90,6 +90,10 @@ await scan(p, 'create 06 done');
 await p.goto(base + '/dashboard');
 await p.locator('.dash__list').waitFor();
 await scan(p, 'dashboard (with Slink)');
+await p.evaluate(() => window.__app.seed('steady'));
+await p.reload();
+await p.locator('article').nth(3).waitFor();
+await scan(p, 'dashboard (busy: expired, premium, subslinks)');
 
 // Overflow at three widths
 for (const w of [375, 768, 1280]) {

@@ -1,0 +1,411 @@
+/* Dashboard — not in Figma; built from landing + create-flow patterns (plan §5). */
+.dash {
+  min-height: 100vh;
+  padding-bottom: 96px;
+}
+.dash__accent {
+  color: var(--color-purple);
+}
+
+/* Nav — landing "Group 17" spacing */
+.dash__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 37px var(--page-gutter) 0;
+}
+.dash__nav-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+.dash__account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dash__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-purple-deep);
+  color: var(--color-white);
+  font-weight: 800;
+  font-size: 15px;
+}
+.dash__account-text {
+  display: grid;
+  line-height: 1.25;
+}
+.dash__account-name {
+  font-weight: 700;
+}
+.dash__account-email {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.dash__main {
+  display: grid;
+  gap: 32px;
+  max-width: calc(var(--page-max) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+
+/* Hero — "How to Slink" heading with squiggle under the accent word */
+.dash__hero {
+  display: grid;
+  gap: 40px;
+  padding-top: 64px;
+}
+.dash__title {
+  font-size: var(--text-h3);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--color-purple-deep);
+}
+.dash__title:focus {
+  box-shadow: none;
+}
+.dash__word {
+  position: relative;
+  display: inline-block;
+  color: var(--color-purple-deep);
+}
+.dash__word .squiggle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+}
+.dash__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 0;
+}
+.dash__stat {
+  display: grid;
+  gap: 4px;
+  padding: 20px 24px;
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  border-top: 8px solid var(--stat-color);
+}
+.dash__stat--sky {
+  --stat-color: var(--color-sky);
+}
+.dash__stat--yellow {
+  --stat-color: var(--color-yellow);
+}
+.dash__stat--pink {
+  --stat-color: var(--color-pink);
+}
+.dash__stat dt {
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+.dash__stat dd {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--color-navy);
+}
+
+/* Banner — yellow pricing-card style */
+.dash__banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 20px 28px;
+  border: 2px solid var(--color-purple-deep);
+  border-radius: var(--radius-card);
+  background: var(--color-yellow);
+  color: var(--color-navy);
+  font-size: 18px;
+}
+.dash__banner p {
+  flex: 1 1 320px;
+}
+
+.dash__list {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dash__empty {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 40px;
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  font-size: 18px;
+}
+.dash__empty h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--color-purple-deep);
+}
+
+/* Slink card — landing white cards */
+.card {
+  display: grid;
+  gap: 16px;
+  padding: 32px clamp(20px, 3vw, 40px);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+}
+.card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.card__slink {
+  font-size: clamp(22px, 1.4rem + 0.8vw, 32px);
+  font-weight: 800;
+  color: var(--color-navy);
+  overflow-wrap: anywhere;
+}
+.card__slink span {
+  color: var(--color-purple-deep);
+}
+.card__badge {
+  padding: 6px 14px;
+  border: 2px solid var(--color-purple-deep);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-purple-deep);
+  white-space: nowrap;
+}
+.card__badge--free {
+  background: var(--color-yellow);
+}
+.card__badge--standard {
+  background: var(--color-sky);
+}
+.card__badge--premium {
+  background: var(--color-purple-deep);
+  color: var(--color-white);
+}
+.card__badge--expired {
+  border-style: dashed;
+  background: var(--color-bg);
+}
+.card--expired .card__slink {
+  opacity: 0.6;
+}
+.card--expired .card__target {
+  color: var(--color-muted);
+}
+.card__target,
+.sub__target {
+  display: flex;
+  gap: 0.35em;
+}
+.card__target {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+  color: var(--color-purple-deep);
+}
+.card__target a {
+  min-width: 0;
+  text-underline-offset: 3px;
+}
+.card__edit {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+}
+.card__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 2px solid var(--color-bg);
+}
+.card__clicks b {
+  font-size: 28px;
+  font-weight: 900;
+}
+.card__clicks span {
+  color: var(--color-muted);
+}
+.spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  width: min(100%, 220px);
+  height: 44px;
+}
+.spark span {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: var(--color-purple);
+}
+.spark span[data-zero='true'] {
+  background: var(--color-border);
+}
+.card__note {
+  color: var(--color-muted);
+}
+.card__meta {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.card__actions {
+  padding-bottom: 8px;
+}
+.card__delete,
+.text-btn {
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-weight: 700;
+  color: var(--color-purple-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.card__delete {
+  margin-left: auto;
+}
+
+/* Subslinks */
+.subs-list {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 20px clamp(16px, 2vw, 24px);
+  border-radius: 16px;
+  background: var(--color-bg);
+}
+.subs-list__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.subs-list__head h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--color-purple-deep);
+}
+.subs-list__head h3:focus {
+  box-shadow: none;
+}
+.subs-list__count {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+.subs-list__items {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sub {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--color-white);
+}
+.sub__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 2px solid var(--color-purple-deep);
+  border-radius: var(--radius-pill);
+  background: var(--color-sky);
+  font-weight: 700;
+  color: var(--color-purple-deep);
+  overflow-wrap: anywhere;
+}
+.sub__sparkle {
+  flex: none;
+  width: 12px;
+  aspect-ratio: 25.59 / 29;
+  background: currentColor;
+  mask: url('../../assets/shapes/sparkle.svg') center / contain no-repeat;
+}
+.sub__target {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-navy);
+}
+.sub__actions {
+  display: flex;
+  gap: 8px;
+}
+.subs-list__form {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 560px);
+}
+.subs-list__full {
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .dash__stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .dash__stat {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border-top: 0;
+    border-left: 8px solid var(--stat-color);
+  }
+  .dash__stat dd {
+    font-size: 28px;
+  }
+  .sub {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+@media (max-width: 480px) {
+  .dash__account-text {
+    display: none;
+  }
+  .dash__hero {
+    padding-top: 40px;
+  }
+  .card__delete {
+    margin-left: 0;
+  }
+}

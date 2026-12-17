@@ -5,7 +5,8 @@
 - Design source: Figma link mode (file "Slink"; URL + file key kept locally in `.figma-cache/source.txt`, not committed). No .fig. Cached MCP output in `.figma-cache/`, reference PNGs in `design-reference/` (both local only).
 - Figma calls used: 28 (1 session, 3 metadata, 5 screenshots, 1 variables, 9 design context incl. 1 failed on a page node, 9 download_assets). No rate limit hit.
 - Last updated: 2026-12-16. Repo: https://github.com/itsamatterofflow/slink-prototype (public) · Site: https://itsamatterofflow.github.io/slink-prototype/
-- Current step: plan §2 steps 1–6 done (… QA pass) → next: **7 README + tests** (and the brand-contrast decision below).
+- Current step: plan §2 steps 1–6 done + **dashboard built** (2026-12-16, from existing patterns; still no Figma design) → next: **7 README + tests** (and the brand-contrast decision below).
+- Figma calls used: +3 on 2026-12-16 for the dashboard (session, page list, flow page metadata) — confirmed no dashboard frame exists.
 
 **Brief (from the user, 2026-12-16):** the site lives on GitHub (Pages). It opens on the landing page; the hero URL input + CLAIM YOUR SLINK button opens the link-creation app, which should feel like a working link shortener. No dashboard design yet — build it later; until then OPEN DASHBOARD goes to a labelled placeholder.
 
@@ -47,7 +48,7 @@
 2. Core components + assets: Button (primary/secondary/tertiary/disabled/loading), TextField (placeholder/focused/error/password eye), Badge/Pill, Accordion, Dialog, Starburst "Go back", Squiggle divider, Logo, icon map; export illustrations.
 3. Landing page (`/`, the entry point): all sections; hero URL input validates the URL and CLAIM YOUR SLINK opens `/create` with it as "Your URL"; FAQ accordion, anchor nav, responsive down to 375.
 4. Create-a-Slink flow (`/create`): states 01a→06 as one stepper with real behavior — keyword validation (slug chars), fake availability check (loading → taken / premium / available from a seeded list), premium dialog with required checkbox, email validation, account form with password rules + show/hide, success. GO BACK steps back. Playwright click-through script.
-5. Dashboard: placeholder page now (shows the new slink + target, clearly labelled "not designed yet"); real dashboard later when designed. Login: per your answer.
+5. Dashboard: ~~placeholder~~ → built from existing patterns on request (2026-12-16), not in Figma. `scripts/qa/flow-dashboard.mjs`. Login: still a placeholder.
 6. QA pass: axe, keyboard, reduced motion, 375/768/1280, mismatch list.
 7. README, Vitest tests (slug + password + email validation, storage), deploy to GitHub Pages (ask before creating the repo / making it public; base-path + 404.html setup from lessons.md).
 
@@ -101,7 +102,7 @@ Deviations:
 - Create flow: premium dialog CONTINUE stays enabled as in Figma but asks you to tick the box first; email step has premium wording (not in Figma); signed-in visitors skip email/account and see "Slink added to your account" (not in Figma).
 - Create flow: field validation (keyword characters, email format, names, password rules) with messages under the field; info icon in the field for a taken keyword, as in 02a.
 - Create flow mobile (≤1100): panel becomes a header with rounded bottom; decorations/arrow hidden on small screens; GO BACK sits below the form.
-- Dashboard: placeholder that lists the Slinks saved in this browser (keyword, target, plan, expiry) — real design pending.
+- Dashboard (`/dashboard`, **not in Figma**, user asked for it 2026-12-16): designed from site patterns — landing nav, "How to Slink" squiggle heading, white cards, sky/yellow/pink accents, yellow pricing-card banner, premium-dialog layout for confirmations, pill style for subslinks. Features: stat tiles (active Slinks, clicks last 30 days, subslinks); banner for the free Slink closest to expiry (or expired); per Slink: plan badge, destination link, fake click count + 14-day bars, created/renews dates, Copy link (toast), Edit destination (inline, URL validated + normalized), Keep it/Renew ($99/yr, confirm dialog), Delete (confirm dialog, focus → heading); subslinks `slink.com/word:sub` (2 included, +3 for $5.99/yr per landing price card), add (validated, duplicate check, live preview) / copy / remove. Empty state → claim. Click numbers are fake and deterministic (`utils/stats.js`); payments are demo only. New demo state "Busy account". Not built: sign out / account settings (login not designed).
 - Copy fix: "completley" (04a) → "completely" (04b already has it right).
 - Landing price card $19.99 → $99/year (answer 1).
 - Nav "Section" ×6 → named anchors (answer 4).
